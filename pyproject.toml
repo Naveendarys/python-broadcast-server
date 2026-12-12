@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "broadcast-server"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["websockets>=14", "PyJWT>=2.8"]
+
+[project.optional-dependencies]
+redis = ["redis>=5"]
+dev = ["pytest>=8", "redis>=5"]
+
+[project.scripts]
+broadcast-server = "broadcast_server.cli:main"
+
+[tool.setuptools]
+packages = ["broadcast_server"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
